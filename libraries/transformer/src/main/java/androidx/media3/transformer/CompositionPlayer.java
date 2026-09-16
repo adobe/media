@@ -1167,11 +1167,13 @@ public final class CompositionPlayer extends SimpleBasePlayer {
         playerHolders
             .get(i)
             .player
-            .createMessage((unused, message) -> {
-              SequenceFrameReader frameReader = (SequenceFrameReader) checkNotNull(message);
-              frameReader.flush();
-              checkNotNull(frameAggregator).flush(sequenceIndex);
-            })
+            .createMessage(
+                (unused, message) -> {
+                  SequenceFrameReader frameReader = (SequenceFrameReader) checkNotNull(message);
+                  frameReader.flush();
+                  checkNotNull(frameAggregator)
+                      .flush(sequenceIndex, /* seekPositionUs= */ Util.msToUs(positionMs));
+                })
             .setPayload(playerHolders.get(i).sequenceFrameReaderSupplier.get())
             .send();
       }
